@@ -1,0 +1,818 @@
+FF7 Demake V1.40 - item, equipment, materia and spell reference
+===============================================================
+
+Made from the game's own data. Names are spelled the way the game spells
+them. Section 9 lists the things that look like mistakes.
+
+
+1. HOW THINGS ARE FOUND
+-----------------------
+
+Shops: every town sells the same stock. Selling pays a tenth of the buying
+price.
+
+Chests: there are only 15 (section 4).
+
+Drops: winning a battle has a 15% chance of a drop. Which enemy you fought
+doesn't matter. Over all won battles that works out to:
+    Item       8%     any of the 17 items, all equally likely
+    Weapon     4%     next unowned weapon for a random party member,
+                      if their level is high enough; otherwise nothing
+    Equipment  3%     random slot, then any piece whose drop level is
+                      at or below the party's average level
+(The bugfix patch corrects that average. In the original game it is often
+wrong.)
+
+
+2. ITEMS
+--------
+
+Columns: buying price, selling price. A dash means no shop sells it.
+
+Potion        100   10  Restores 500 HP to a single ally
+                        From: shops, drops, chest 1, start with 10
+Hi-Potion     250   25  Restores 1000 HP to a single ally
+                        From: shops, drops, chests 4, 8, 12
+Low-Mega      150   15  Restores 200 HP to all allies
+                        From: shops, drops, chest 7
+X-Potion        -   20  Fully restores HP to a single ally
+                        From: drops
+Mega          400   40  Restores 500 HP to all allies
+                        From: shops, drops
+Hi-Mega       750   75  Restores 1000 HP to all allies
+                        From: shops, drops
+X-Mega          -   50  Fully restores HP to all allies
+                        From: drops
+Ether         250   25  Restores 5 MP to a single spell
+                        From: shops, drops, chest 2, start with 5
+Hi-Ether        -   50  Fully restores MP to a single spell
+                        From: drops
+Phoenix       750   75  Revives an ally with 25% of HP
+                        From: shops, drops, chests 6, 9, start with 5
+Smoke         300   30  Easily escape from a fight
+                        From: shops, drops, chest 13
+Hero Drink      -   50  Temporarilly Increases HP by 250
+                        From: drops, chest 15
+Str+            -   50  Strength +1
+                        From: drops, chest 5
+Vit+            -   50  Vitality +1
+                        From: drops
+Int+            -   50  Intelligence +1
+                        From: drops, chests 3, 14
+Spr+            -   50  Spirit +1
+                        From: drops, chest 10
+Agl+            -   50  Agility +1
+                        From: drops, chest 11
+
+Smoke works in random battles only. Hero Drink adds 250 max HP at first;
+only 5 of it is permanent. The five "+" items add 1 for good, up to 200.
+
+
+3. KEY ITEMS
+------------
+
+Battery         Provide electricity           Wall Market: 300 gil (note)
+ChocLure        Need this to catch chocobo    Chocobo Farm: 2000 gil
+DynePend        Dyne's Pendant                Corel Prison: from Dyne
+KeyStone        Enter Temple of the Ancients  Gold Saucer; again in Temple
+Black Materia   Summon Meteor Don't do that   Story only (note below)
+LunrHarp        Awaken Sleeping Forest        Bone Village: 100 gil per dig
+61F Card        Access 61F                    Shinra Tower: guard battle
+62F Card        Access 62F                    Shinra Tower: from an employee
+64F Card        Access 64F                    Shinra Tower: from the mayor
+65F Card        Access 65F                    Shinra Tower: from the mayor
+66F Card        Access 66F                    Shinra Tower: hidden switch
+68F Card        Access 68F                    Shinra Tower: Hojo's assistant
+Snowbord        Get to Great Glacier          Icicle Inn: from Andy
+Map             Map of Great Glacier          Icicle Inn
+
+Battery: the bugfix patch charges 100 gil. Black Materia: you get it and
+lose it again within the same scene, so it never shows up in your key
+items. KeyStone: you hand over the first one, then get it back from Tseng.
+If you have less gil than the Battery costs, the game takes what you have
+and still gives you one.
+
+
+4. CHESTS
+---------
+
+  1  Mako Reactor (first mission)         Potion
+  2  Mako Reactor (first mission)         Ether
+  3  Inside the plate (second mission)    Int+
+  4  Sector 5, between church and slums   Hi-Potion
+  5  Sector 5, between church and slums   Str+
+  6  Sector 5, between church and slums   Phoenix
+  7  Sector 5 slums                       Low-Mega
+  8  Sewer under Wall Market              Hi-Potion
+  9  Sewer under Wall Market              Phoenix
+ 10  Sewer under Wall Market              Spr+
+ 11  Road below Junon                     Agl+
+ 12  Costa del Sol                        Hi-Potion
+ 13  Costa del Sol                        Smoke
+ 14  Icicle Inn                           Int+
+ 15  Icicle Inn                           Hero Drink
+
+
+5. SHOPS
+--------
+
+Sector 7 slums   items, equipment, weapon and spell upgrades
+Sector 5 slums   the same, plus an inn
+Wall Market      items, inn, weapon upgrades
+Shinra Tower     items, weapon and spell upgrades
+Kalm             everything, inn
+Junon            everything, inn
+Costa del Sol    everything, inn
+Gongaga          everything, inn
+Cosmo Canyon     items, inn
+Nibelheim        everything, inn
+Rocket Town      everything, inn
+Icicle Inn       everything, inn
+
+"Everything" is items, equipment and weapons, weapon upgrades and spell
+upgrades. Upgrades are free but need enough uses (sections 6 and 8). Every
+inn costs 100 gil.
+
+
+6. WEAPONS
+----------
+
+Power is shown at weapon level 1 and level 20 (the highest). "Drop" is the
+character level needed to find it. Weapons you can't buy have a dash.
+To upgrade from level 1 you need 15 uses, then 5 more each time (105 for
+the last step, level 19 to 20).
+
+Cloud  (armor: Mail, Leather, Cloth)
+              Lv 1  Lv 20    Buy   Sell  Drop
+  Buster        36    131    280     28     1   starting weapon
+  Mythril       46    141    560     56    10
+  Hard          56    151    840     84    15
+  Butrfly       66    161    970     97    20
+  Enhance       76    171   1250    125    25
+  Organic       86    181   1530    153    30
+  Crystal       96    191   1810    181    35
+  Force        106    201   2090    209    40
+  Rune         126    221   2550    255    45
+  Murasam      136    231      -    153    50
+  Nailbat      146    241      -    170    55
+  Yoshiyu      156    251      -    187    60
+  Apocaly      166    255      -    204    65
+  Heaven       176    255      -    221    70
+  Ragnrok      186    255      -    238    75
+  Ultima       255    255      -    255    80
+
+Barret  (armor: Plate, Mail, Leather, Cloth)
+              Lv 1  Lv 20    Buy   Sell  Drop
+  Gatling       36    131    310     31     1   starting weapon
+  Assault       46    141    620     62    10
+  Cannon        56    151    930     93    15
+  Atomic        66    161   1240    124    20
+  HVulcan       76    171   1550    155    25
+  ChainSw       86    181   1860    186    30
+  MicroLS       96    191   2170    217    35
+  AM           106    201   2550    255    40
+  Machine      116    211      -    136    45
+  Drill        126    221      -    153    50
+  Bazooka      136    231      -    170    55
+  Rocket       146    241      -    187    60
+  Launchr      156    251      -    204    65
+  Pile         166    255      -    221    70
+  MaxRay       176    255      -    238    75
+  MScore       255    255      -    255    80
+
+Tifa  (armor: Leather, Cloth)
+              Lv 1  Lv 20    Buy   Sell  Drop
+  Leather       36    131    310     31     1   starting weapon
+  Metal         46    141    620     62    10
+  Mythril       56    151    930     93    15
+  Grand         66    161   1240    124    20
+  Tiger         76    171   1550    155    25
+  Diamond       86    181   1860    186    30
+  Dragon        96    191   2170    217    35
+  Crystal      106    201   2550    255    40
+  Motor        116    211      -    136    45
+  Platnum      126    221      -    153    50
+  Kaiser       136    231      -    170    55
+  Work         146    241      -    187    60
+  PwrSoul      156    251      -    204    65
+  Master       166    255      -    221    70
+  God's        176    255      -    238    75
+  Heart        255    255      -    255    80
+
+Aeris  (armor: Cloth)
+              Lv 1  Lv 20    Buy   Sell  Drop
+  Guard         30    125    310     31     1   starting weapon
+  Mythril       40    135    620     62    15
+  FulMetl       50    145    930     93    20
+  Strike        60    155   1240    124    25
+  Prism         70    165   1550    155    30
+  Aurora        80    175   1860    186    35
+  Wizard        90    185   2170    217    40
+  Wiser        100    195   2550    255    45
+  FairyTl      110    205      -    221    50
+  Umbrela      120    215      -    238    55
+  Princss      255    255      -    255    60
+
+Red XIII  (armor: Leather, Cloth)
+              Lv 1  Lv 20    Buy   Sell  Drop
+  Mythril       36    131    310     31     1
+  Diamond       46    141    620     62    15
+  Silver        56    151    930     93    20
+  Gold          66    161   1240    124    25   starting weapon
+  Adaman        76    171   1550    155    30
+  Crystal       86    181   1860    186    35
+  Magic         96    191   2170    217    40
+  Plus         106    201   2550    255    45
+  Cent         126    221      -    170    50
+  Hairpin      136    231      -    187    55
+  Seraph       146    241      -    204    60
+  Behemot      156    251      -    221    65
+  SprnGun      166    255      -    238    70
+  LimMoon      255    255      -    255    75
+
+Cait Sith  (armor: Cloth)
+              Lv 1  Lv 20    Buy   Sell  Drop
+  Yellow        37    132    310     31     1   starting weapon
+  Green         47    142    620     62    15
+  Blue          53    148    930     93    20
+  Red           63    158   1240    124    25
+  Crystal       72    167   1550    155    30
+  White         80    175   1860    186    35
+  Black         87    182   2170    217    40
+  Silver       100    195   2550    255    45
+  Trumpet      111    206      -    187    50
+  Gold         119    214      -    204    55
+  Battle       128    223      -    221    60
+  Starlit      170    255      -    238    65
+  Shout        255    255      -    255    70
+
+Cid  (armor: Mail, Leather, Cloth)
+              Lv 1  Lv 20    Buy   Sell  Drop
+  Spear         56    151    420     42     1   starting weapon
+  Slash         66    161    840     84    20
+  Trident       76    171   1260    126    25
+  MastAxe       86    181   1680    168    30
+  Partsan       96    191   2100    210    35
+  Viper        106    201   2550    255    40
+  Javelin      116    211      -    119    45
+  Grow         126    221      -    136    50
+  Mop          136    231      -    170    55
+  Dragoon      146    241      -    187    60
+  Scimitr      156    251      -    204    65
+  Flayer       166    255      -    221    70
+  Spirit       176    255      -    238    75
+  Venus        255    255      -    255    80
+
+Without the bugfix patch, 11 of these wrap around to a tiny power at level
+15 to 19 (see the patch changelog).
+
+
+7. EQUIPMENT
+------------
+
+Bonuses as the Equip screen shows them: HP, Strength, Vitality,
+Intelligence, Spirit, Agility. "Drop" is the party level it starts
+dropping at.
+
+Helmets: Plate
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Wrath        0   0  15  17  17  15    2550    255    80
+  Force        0   0  13  15  15  13    2160    216    75
+  Lion         0   0  11  13  13  11    1800    180    70
+  White        0   0   9  11  11   9    1440    144    65
+  Light        0   0   7   9   9   7    1080    108    60
+  Sierra       0   0   5   7   7   5     560     56    55
+  Valor        0   0   3   5   5   3     360     36    50
+
+Helmets: Mail
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Skull        0   0  15  15  15  15       -    227    80
+  Warlord      0   0  15  25  25  20       -    223    70
+  Beast        0   0  13  15  15  13    2550    255    60
+  Blaze        0   0  12  14  14  12       -    255    50
+  Tyrant       0   0  11  13  13  11    2250    225    40
+  Frost        0   0   9  11  11   9    2000    200    30
+  Violent      0   0   8  10  10   8    1750    175    20
+  Forest       0   0   7   9   9   7    1500    150    10
+  Element      0   0   6   8   8   6    1250    125    10
+  Blaze        0   0   5   7   7   5    1000    100     5
+  Scale        0   0   4   6   6   4     750     75     5
+  Dual         0   0   3   5   5   3     500     50     1
+  Basket       0   0   2   4   4   2     250     25     1
+
+Helmets: Leather
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Marshal      0   0  11  13  13  11    2550    255    80
+  Pale         0   0  10  12  12  10    2250    225    70
+  Lark         0   0   8  10  10   8    2000    200    60
+  Thief        0   0   7   9   9   7    1750    175    50
+  Rune         0   0   6   8   8   6    1500    150    40
+  Flame        0   0   5   7   7   5    1250    125    30
+  Flint        0   0   4   6   6   4    1000    100    20
+  Dragon       0   0   3   5   5   3     750     75    10
+  Storm        0   0   2   4   4   2     500     50     5
+  Guard        0   0   1   3   3   1     250     25     1
+
+Helmets: Cloth
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Arcane       0   0   0   0   0   0       -    131    80
+  Satin        0   0   7   7   7   7       -    127    70
+  Silk         0   0   0   5   5   0       -    123    60
+  Demon        0   0   0   5   5   0       -    119    50
+  DarkEye      0   0   0   5   5   0       -    115    40
+  Crystal      0   0   0   5   5   0       -    111    30
+  Prophet      0   0  10  10  10  10       -    107    20
+  Scholar      0   0   0   5   5   0       -    103    10
+  Goggle       0   0   0   5   5   0       -     99    10
+  Mist         0   0   0   5   5   0       -     95    10
+  Shroud       0   0   0   5   5   0       -     91    10
+  Pope         0   0   0   5   5   0       -     87    10
+  Devout       0   0   0   5   5   0       -     83     1
+  Major        0   0   0   5   5   0       -     79     1
+  Sacred       0   0   0   5   5   0       -     75     1
+  Spark        0   0  10  13  13  10    2550    255     1
+  Crimson      0   0   8  11  11   9    2250    225     1
+  Pearl        0   0   7  10  10   8    2000    200     1
+  Bishop       0   0   5   8   8   6    1750    175     1
+  Scarf        0   0   4   7   7   5    1500    150     1
+  Burqa        0   0   3   6   6   4    1250    125     1
+  Rimmed       0   0   2   5   5   3    1000    100     1
+  Woven        0   0   1   4   4   2     750     75     1
+  Knitted      0   0   0   3   3   1     500     50     1
+  Hood         0   0   0   2   2   0     250     25     1
+
+Armor: Plate
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Dragoon     13   7   9   8   8   0       -    255    80
+  Law         13   7   9   8   8   0       -    255    80
+  Light       13   7   9   8   8   0       -    255    80
+  Power       13   7   9   8   8   0       -    249    80
+  Hilltop     13   7   9   8   8   0       -    246    75
+  Midgard     13   7   9   8   8   0       -    244    75
+  Alloy       13   7   9   8   8   0       -    241    75
+  Chrono      13   7   9   8   8   0       -    239    75
+  Shaman      13   7   9   8   8   0       -    237    70
+  Crush       13   7   9   8   8   0       -    234    70
+  Death       13   7   9   8   8   0       -    232    70
+  Valor       13   7   9   8   8   0       -    230    65
+  Silver      13   7   9   8   8   0       -    228    65
+  Gear        20  13  15  13  13   0    2550    255    65
+  Board       18  11  13  11  11   0    2250    225    60
+  Defend      16   9  11   9   9   0    2000    200    60
+  Serpent     15   8  10   8   8   0    1750    175    60
+  Knight      14   8  10   8   8   0    1500    150    55
+  Demon       13   7   9   7   7   0    1250    125    55
+  Ghost       12   6   8   6   6   0    1000    100    55
+  Noble       11   5   7   5   5   0     750     75    50
+  Titan       10   4   6   4   4   0     500     50    50
+  Templar      9   3   5   3   3   0     250     25    50
+
+Armor: Mail
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Ice         10   4   6   4   4   0       -    208    80
+  Warlord     10   4   6   4   4   0       -    207    75
+  Beast       10   4   6   4   4   0       -    206    75
+  Evade       10   4   6   4   4   0       -    205    75
+  Savage      10   4   6   4   4   0       -    204    75
+  Pagoda      10   4   6   4   4   0       -    203    70
+  Anneal      10   4   6   4   4   0       -    202    70
+  Avenge      10   4   6   4   4   0       -    201    70
+  Pelt        10   4   6   4   4   0       -    200    70
+  Bone        10   4   6   4   4   0       -    199    65
+  Turtle      10   4   6   4   4   0       -    198    65
+  Lamell      10   4   6   4   4   0       -    196    65
+  Mirage      10   4   6   4   4   0       -    194    65
+  Scale       10   4   6   4   4   0       -    192    60
+  BluDrgn     10   4   6   4   4   0       -    190    60
+  Green       16  10  12  10  10   0       -    188    60
+  Polishd     16  10  12  10  10   0       -    187    55
+  Marshal     18  12  14  12  12   0    2550    255    55
+  SoulEat     16  10  12  10  10   0    2250    225    50
+  Chain       15   9  11   9   9   0    2000    200    50
+  Frost       14   8  10   8   8   0    1750    175    45
+  Necro       13   7   9   7   7   0    1500    150    45
+  Dream       12   6   8   6   6   0    1250    125    40
+  IronRib     11   5   7   5   5   0    1000    100    35
+  Blood       10   4   6   4   4   0     750     75    30
+  Berserk      9   3   5   3   3   0     500     50    25
+  Argent       8   2   4   2   2   0     250     25    20
+
+Armor: Leather
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Rohan        9   5   9   5   5   0       -    168    80
+  Vampire      9   5   9   5   5   0       -    166    80
+  Bane        16   5   6   3   3   0       -    164    75
+  Leather      9   5   9   5   5   0       -    162    75
+  Lark         9   5   9   5   5   0       -    160    70
+  Pale         9   5   9   5   5   0       -    158    70
+  Dark         9   5   9   5   5   0       -    156    65
+  Wolf         9   5   9   5   5   0       -    155    65
+  Thunder      9   5   9   5   5   0       -    154    60
+  Ordeal       9   5   9   5   5   0       -    153    60
+  Sorcery      9   5   9   5   5   0       -    152    55
+  Shroom       9   5   9   5   5   0       -    151    55
+  Grave        9   5   9   5   5   0       -    150    50
+  Serene       9   5   9   5   5   0       -    149    50
+  RawHide     17  11  13  11  11   0    2550    255    45
+  Night       15   9  11   9   9   0    2250    225    45
+  Wind        14   8  10   8   8   0    2000    200    40
+  Feather     13   7   9   7   7   0    1750    175    40
+  Star        12   6   8   6   6   0    1500    150    35
+  Shadow      11   5   7   5   5   0    1250    125    35
+  Heart       10   4   6   4   4   0    1000    100    30
+  Gloom        9   3   5   3   3   0     750     75    25
+  Plumed       8   2   4   2   2   0     500     50    20
+  Bear         7   1   3   1   1   0     250     25    15
+
+Armor: Cloth
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Wave         4   1   3   1   1   0       -    128    80
+  Archaic      4   1   3   1   1   0       -    126    80
+  Master       4   1   3   1   1   0       -    124    75
+  Wisdom      21  15  15  15  15   0       -    122    75
+  Chiffon      4   1   3   1   1   0       -    120    65
+  Demon        4   1   3   1   1   0       -    118    65
+  Belief       4   1   3   1   1   0       -    116    60
+  Void         4   1   3   1   1   0       -    114    60
+  Prophet     19  11  11  11  11   0       -    112    55
+  Winter       4   1   3   1   1   0       -    110    55
+  Bone         4   1   3   1   1   0       -    108    50
+  Mist         4   1   3   1   1   0       -    106    50
+  Ice          4   1   3   1   1   0       -    104    45
+  Royal        4   1   3   1   1   0       -    102    45
+  Legion       4   1   3   1   1   0       -    100    40
+  Piety        4   1   3   1   1   0       -     98    40
+  Mind         4   1   3   1   1   0       -     96    35
+  Eternal      4   1   3   1   1   0       -     94    35
+  Courier      4   1   3   1   1   0       -     92    30
+  Lunar        4   1   3   1   1   0       -     90    30
+  Honor        4   1   3   1   1   0       -     88    30
+  Elder        4   1   3   1   1   0       -     87    30
+  Vital        4   1   3   1   1   0       -     86    25
+  Thistle      4   1   3   1   1   0       -     85    25
+  Dusk         4   1   3   1   1   0       -     84    20
+  Dark         4   1   3   1   1   0       -     83    20
+  White        4   1   3   1   1   0       -     82    15
+  Warm         4   1   3   1   1   0       -     81    15
+  Sheet        4   1   3   1   1   0       -     80    10
+  Color        4   1   3   1   1   0       -     79    10
+  Red          4   1   3   1   1   0       -     78    10
+  Snow         4   1   3   1   1   0       -     76     1
+  Cloth        4   1   3   1   1   0       -     74     1
+  Woven        4   1   3   1   1   0       -     72     1
+  Dressy       4   1   3   1   1   0       -     70     1
+  Linen        4   1   3   1   1   0       -     68     1
+  Ragged       4   1   3   1   1   0       -     66     1
+  Plain        4   1   3   1   1   0       -     64     1
+  Burning      4   1   3   1   1   0       -     46     1
+  Soft         4   1   3   1   1   0       -     44     1
+  Silk         4   1   3   1   1   0       -     42     1
+  Dual         4   1   3   1   1   0       -     60     1
+  Student      4   1   3   1   1   0       -     58     1
+  Wizard       4   1   3   1   1   0       -     56     1
+  Knitted     16   9  12   9   9   0    2550    255     1
+  Flaxen      14   7  10   7   7   0    2250    225     1
+  Web         13   6   9   6   6   0    2000    200     1
+  Twill       12   5   8   5   5   0    1750    175     1
+  Monk        11   4   7   4   4   0    1500    150     1
+  Cotton      10   3   6   3   3   0    1250    125     1
+  Canvas       9   2   5   2   2   0    1000    100     1
+  Apprent      8   1   4   1   1   0     750     75     1
+  Novice       7   0   3   0   0   0     500     50     1
+  Scholar      6   0   2   0   0   0     250     25     1
+
+Arm guards: Plate
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Cloud       10  10   0   0   0   7       -    255    80
+  Arson       10  10   0   0   0   7       -    250    80
+  Law         10  10   0   0   0   7       -    247    80
+  Chitin      10  10   0   0   0   7       -    243    75
+  Light       10  10   0   0   0   7       -    240    75
+  Puppet      10  10   0   0   0   7       -    237    75
+  Winged      10  10   0   0   0   7       -    236    70
+  Silver      18  18   0   0   0  14    2550    255    70
+  Eternal     16  16   0   0   0  12    2250    225    70
+  Valor       15  15   0   0   0  11    2000    200    65
+  Elemnt      14  14   0   0   0  10    1750    175    65
+  Wrath       13  13   0   0   0   9    1500    150    60
+  Command     12  12   0   0   0   8    1250    125    60
+  Emblem      11  11   0   0   0   7    1000    100    55
+  Halite      10  10   0   0   0   6     750     75    55
+  Envoy        9   9   0   0   0   5     500     50    50
+  Easy         8   8   0   0   0   4     250     25    50
+
+Arm guards: Mail
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Defiant      9   9   0   0   0   6       -    216    80
+  General      9   9   0   0   0   6       -    214    80
+  Valued       9   9   0   0   0   6       -    212    75
+  Destryr      9   9   0   0   0   6       -    210    75
+  Fire         9   9   0   0   0   6       -    208    70
+  Dream        9   9   0   0   0   6       -    238    65
+  Dual         9   9   0   0   0   6       -    236    65
+  Vortex       9   9   0   0   0   6       -    234    60
+  Crescnt      9   9   0   0   0   6       -    232    55
+  Wind         9   9   0   0   0   6       -    230    50
+  Miracle      9   9   0   0   0   6       -    228    45
+  Color        9   9   0   0   0   6       -    226    40
+  Scute       17  17   0   0   0  13    2550    255    35
+  Heavy       15  15   0   0   0  11    2250    225    30
+  Strong      14  14   0   0   0  10    2000    200    25
+  Bright      13  13   0   0   0   9    1750    175    25
+  Bear        12  12   0   0   0   8    1500    150    20
+  Mail        11  11   0   0   0   7    1250    125    20
+  Scale       10  10   0   0   0   6    1000    100    15
+  Loose        9   9   0   0   0   5     750     75    15
+  Chain        8   8   0   0   0   4     500     50    10
+  Control      7   7   0   0   0   3     250     25    10
+
+Arm guards: Leather
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Connor       8   8   0   0   0   4       -    208    80
+  Bane         8   8   0   0   0   4       -    206    80
+  Killer       8   8   0   0   0   4       -    204    75
+  World        8   8   0   0   0   4       -    202    75
+  Wanton       8   8   0   0   0   4       -    200    70
+  Aeolus       8   8   0   0   0   4       -    198    70
+  Ghost        8   8   0   0   0   4       -    197    65
+  Canine       8   8   0   0   0   4       -    196    65
+  Kensei       8   8   0   0   0   4       -    195    60
+  Raptor       8   8   0   0   0   4       -    194    60
+  Baptist      8   8   0   0   0   4       -    193    55
+  Slayer       8   8   0   0   0   4       -    192    60
+  Thunder      8   8   0   0   0   4       -    175    50
+  Travel      16  16   0   0   0  12    2550    255    50
+  Voodoo      14  14   0   0   0  10    2250    225    45
+  Lamell      13  13   0   0   0   9    2000    200    45
+  Fate        12  12   0   0   0   8    1750    175    40
+  Lizard      11  11   0   0   0   7    1500    150    40
+  Moss        10  10   0   0   0   6    1250    125    35
+  Shadow       9   9   0   0   0   5    1000    100    30
+  Kuma         8   8   0   0   0   4     750     75    25
+  War          7   7   0   0   0   3     500     50    20
+  Bristle      6   6   0   0   0   2     250     25    15
+
+Arm guards: Cloth
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Archaic     10  10   0   0   0   5       -    162    80
+  Demon        7   7   0   0   0   3       -    160    75
+  Mana         7   7   0   0   0   3       -    126    70
+  Storm        7   7   0   0   0   3       -    125    65
+  Magic        7   7   0   0   0   3       -    124    60
+  Prophet      7   7   0   0   0   3       -    123    60
+  Mare         7   7   0   0   0   3       -    122    50
+  Acclaim      7   7   0   0   0   3       -    121    45
+  Valley       7   7   0   0   0   3       -    120    45
+  Ashen        7   7   0   0   0   3       -    118    45
+  Hope         7   7   0   0   0   3       -    116    40
+  Mist         7   7   0   0   0   3       -    114    35
+  Binding      7   7   0   0   0   3       -    112    30
+  Barren       7   7   0   0   0   3       -     78    25
+  Cleric       7   7   0   0   0   3       -     76    20
+  Fang         7   7   0   0   0   3       -     74    15
+  Devout       7   7   0   0   0   3       -     72    10
+  Sacred       7   7   0   0   0   3       -     70    10
+  Stone        7   7   0   0   0   3       -     68     5
+  Sky          7   7   0   0   0   3       -     66     1
+  Mage         7   7   0   0   0   3       -     64     1
+  Vampire      7   7   0   0   0   3       -     46     1
+  Courier      7   7   0   0   0   3       -     44     1
+  Rain         7   7   0   0   0   3       -     42     1
+  Lunar       10  10   0   0   0   5       -     42     1
+  Natural     10  10   0   0   0   5       -     42     1
+  Sheet       10  10   0   0   0   5       -     42     1
+  Red         10  10   0   0   0   5       -     42     1
+  Thick        7   7   0   0   0   3       -     42     1
+  Woven        7   7   0   0   0   3       -     42     1
+  Flaxen       7   7   0   0   0   3       -     42     1
+  Firm         7   7   0   0   0   3       -     41     1
+  Dressy      10  10   0   0   0   5       -     40     1
+  Ragged      15  15   0   0   0  11    2550    255     1
+  Broken      13  13   0   0   0   9    2250    225     1
+  Hunting     12  12   0   0   0   8    2000    200     1
+  Novice      11  11   0   0   0   7    1750    175     1
+  Assasin     10  10   0   0   0   6    1500    150     1
+  Thief        9   9   0   0   0   5    1250    125     1
+  Cotton       8   8   0   0   0   4    1000    100     1
+  Servant      7   7   0   0   0   3     750     75     1
+  Monk         6   6   0   0   0   2     500     50     1
+  Recruit      5   5   0   0   0   1     250     25     1
+
+Accessories: anyone (Cloth)
+              HP Str Vit Int Spr Agl     Buy   Sell  Drop
+  Blessed      0   6   0   0   6   6       -    255    80
+  Change       0   6   0   0   6   6       -    251    75
+  Hide         0   6   0   0   6   6       -    247    70
+  Strong       0   6   0   0   6   6       -    243    65
+  Eclipse      0   6   0   0   6   6       -    239    65
+  Barrier      0   6   0   0   6   6       -    235    60
+  Harmony      0   6   0   0   6   6       -    231    60
+  Pulse        0   6   0   0   6   6       -    227    55
+  Sentry       0   6   0   0   6   6       -    223    55
+  Guard        0   6   0   0   6   6       -    219    55
+  Oracle       0   6   0   0   6   6       -    215    50
+  Statue       0   6   0   0   6   6       -    211    50
+  Frost        0   6   0   0   6   6       -    207    50
+  Redmoon      0   6   0   0   6   6       -    203    45
+  Spirit       0   6   0   0   6   6       -    199    45
+  Roland       0   6   0   0   6   6       -    195    45
+  Flame        0   6   0   0   6   6       -    191    40
+  Noble        0   6   0   0   6   6       -    187    40
+  Mirage       0   6   0   0   6   6       -    183    40
+  Royal        0   6   0   0   6   6       -    179    35
+  Pyro         0   6   0   0   6   6       -    175    35
+  Flame        0   6   0   0   6   6       -    171    35
+  Blaze        0   6   0   0   6   6       -    167    30
+  Wooden       0   6   0   0   6   6       -    163    30
+  Tiger        0   6   0   0   6   6       -    159    30
+  Sarge        0   6   0   0   6   6       -    155    25
+  Warm         0   6   0   0   6   6       -    151    25
+  Thin         0   6   0   0   6   6       -    147    20
+  Woven        0   6   0   0   6   6       -    143    20
+  Grunt        0   6   0   0   6   6       -    135    20
+  Demon        0   6   0   0   6   6       -    131    15
+  Cortex       0   6   0   0   6   6       -    127    15
+  Mage         0   6   0   0   6   6       -    123    15
+  Simple       0   6   0   0   6   6       -    119    10
+  Emblem       0   6   0   0   6   6       -    115    10
+  Troop        0   6   0   0   6   6       -    111    10
+  Lore         0   6   0   0   6   6       -    107     5
+  Militry      0   6   0   0   6   6       -    103     5
+  Soldier      0  20   0   0  20  20    2550    255     5
+  Wave         0  19   0   0  19  19    2280    228     5
+  Spun         0  18   0   0  18  18    2160    216     1
+  Worn         0  17   0   0  17  17    2040    204     1
+  Torn         0  16   0   0  16  16    1920    192     1
+  Daylit       0  15   0   0  15  15    1800    180     1
+  Mount        0  14   0   0  14  14    1680    168     1
+  Work         0  13   0   0  13  13    1560    156     1
+  Reed         0  12   0   0  12  12    1440    144     1
+  Hunting      0  11   0   0  11  11    1320    132     1
+  Natural      0  10   0   0  10  10    1200    120     1
+  Native       0   9   0   0   9   9    1080    108     1
+  Snow         0   8   0   0   8   8     960     96     1
+  Wool         0   7   0   0   7   7     840     84     1
+  Flaxen       0   6   0   0   6   6     720     72     1
+  Primal       0   5   0   0   5   5     600     60     1
+  Scale        0   4   0   0   4   4     480     48     1
+  Canvas       0   3   0   0   3   3     360     36     1
+  Ancient      0   2   0   0   2   2     240     24     1
+  Lowly        0   1   0   0   1   1     120     12     1
+
+
+
+8. MATERIA AND SPELLS
+---------------------
+
+There are seven materia, one per element. Each character joins with one:
+    Cloud      Bolt   level 1
+    Barret     Earth  level 2
+    Tifa       Wind   level 2
+    Aeris      Light  level 2
+    Red XIII   Fire   level 3
+    Cait Sith  Ice    level 4
+    Cid        Water  level 7
+
+Each cast gives a materia 1 point. Points needed for levels 2 to 9: 20,
+25, 32, 32, 32, 37, 37, 37. Each level teaches the next spell in its list.
+
+Spell levels go up to 20: 7 uses each, then a free upgrade in a shop. Each
+level adds 12 power.
+
+"Attack" is the power figure used in the damage formula; "Heal" is the HP
+restored. "MP" is how many times a spell can be cast; each spell has its
+own.
+
+Fire
+  Lv  Spell    Kind    Target         Lv 1   Lv 20   MP
+  1   Fire     Attack  one enemy        66     294   10
+  2   Blaze    Attack  all enemies      41     269    6
+  3   Fire2    Attack  one enemy       116     344    8
+  4   Blaze2   Attack  all enemies      66     294    5
+  5   Fire3    Attack  one enemy       166     394    7
+  6   Blaze3   Attack  all enemies      91     319    4
+  7   Fire4    Attack  one enemy       216     444    5
+  8   Blaze4   Attack  all enemies     116     344    3
+  9   Ifrit    Attack  all enemies     266     494    2
+
+Water
+  Lv  Spell    Kind    Target         Lv 1   Lv 20   MP
+  1   Water    Attack  one enemy        66     294   10
+  2   Flood    Attack  all enemies      41     269    6
+  3   Water2   Attack  one enemy       116     344    8
+  4   Cure2    Heal    one ally        500     728    7
+  5   Water3   Attack  one enemy       166     394    7
+  6   Flood2   Attack  all enemies      91     319    4
+  7   Water4   Attack  one enemy       216     444    5
+  8   Cure3    Heal    one ally       1500    1728    5
+  9   Leviat   Attack  all enemies     266     494    2
+
+Bolt
+  Lv  Spell    Kind    Target         Lv 1   Lv 20   MP
+  1   Bolt     Attack  one enemy        66     294   10
+  2   Shock    Attack  all enemies      41     269    6
+  3   Bolt2    Attack  one enemy       116     344    8
+  4   Shock2   Attack  all enemies      66     294    5
+  5   Bolt3    Attack  one enemy       166     394    7
+  6   Shock3   Attack  all enemies      91     319    4
+  7   Bolt4    Attack  one enemy       216     444    5
+  8   Shock4   Attack  all enemies     116     344    3
+  9   Ramuh    Attack  all enemies     266     494    2
+
+Wind
+  Lv  Spell    Kind    Target         Lv 1   Lv 20   MP
+  1   Aero     Attack  one enemy        66     294   10
+  2   Gale     Attack  all enemies      41     269    6
+  3   Aero2    Attack  one enemy       116     344    8
+  4   Cure2    Heal    one ally        500     728    7
+  5   Aero3    Attack  one enemy       166     394    7
+  6   Gale2    Attack  all enemies      91     319    4
+  7   Aero4    Attack  one enemy       216     444    5
+  8   Cure3    Heal    one ally       1500    1728    5
+  9   Typhon   Attack  all enemies     266     494    2
+
+Earth
+  Lv  Spell    Kind    Target         Lv 1   Lv 20   MP
+  1   Stone    Attack  one enemy        66     294   10
+  2   Quake    Attack  all enemies      41     269    6
+  3   Stone2   Attack  one enemy       116     344    8
+  4   Quake2   Attack  all enemies      66     294    5
+  5   Stone3   Attack  one enemy       166     394    7
+  6   Quake3   Attack  all enemies      91     319    4
+  7   Stone4   Attack  one enemy       216     444    5
+  8   Quake4   Attack  all enemies     116     344    3
+  9   Titan    Attack  all enemies     266     494    2
+
+Light
+  Lv  Spell    Kind    Target         Lv 1   Lv 20   MP
+  1   Cure     Heal    one ally        200     428   15
+  2   Dia      Attack  one enemy        66     294    6
+  3   Cure2    Heal    one ally        500     728   10
+  4   Heal     Heal    all allies      250     478    7
+  5   Cure3    Heal    one ally        750     978    7
+  6   Dia2     Attack  one enemy       166     394    4
+  7   Cure4    Heal    one ally       1500    1728    5
+  8   Heal2    Heal    all allies      750     978    5
+  9   Bahamt   Attack  all enemies     266     494    2
+
+Ice
+  Lv  Spell    Kind    Target         Lv 1   Lv 20   MP
+  1   Ice      Attack  one enemy        66     294   10
+  2   Hail     Attack  all enemies      41     269    6
+  3   Ice2     Attack  one enemy       116     344    8
+  4   Hail2    Attack  all enemies      66     294    5
+  5   Ice3     Attack  one enemy       166     394    7
+  6   Hail3    Attack  all enemies      91     319    4
+  7   Ice4     Attack  one enemy       216     444    5
+  8   Hail4    Attack  all enemies     116     344    3
+  9   Shiva    Attack  all enemies     266     494    2
+
+
+
+9. THINGS THAT LOOK LIKE MISTAKES
+---------------------------------
+
+1. The Sector 5 slums chest says the wrong item
+   Chest 7 says "Got HiPotion." but gives a Low-Mega. (Seen in the
+   emulator.) Fixed in the patch.
+
+2. Old item names in chest messages
+   Hi-Potion is called "MdPotion" (chests 4, 8, 12) and Hero Drink is
+   called "HP+" (chest 15). Fixed in the patch.
+
+3. Hairpin has the wrong icon
+   Red XIII's Hairpin shows a scrap of another symbol instead of his
+   weapon icon. (Seen in the emulator.) Fixed in the patch.
+
+4. Cure3 isn't one spell
+   Water and Wind's Cure3 heals 1500 and can be cast 5 times. Light's
+   Cure3 heals 750 and can be cast 7 times, and its Cure4 is the same as
+   the other Cure3. Light's Cure2 can be cast 10 times, Water and Wind's
+   only 7. The patch renames Water and Wind's to Cure4.
+
+5. Arcane gives nothing
+   The Cloth helmet with the highest drop level (80) adds 0 to everything.
+   Every other helmet adds something. (Seen in the emulator.) The patch
+   makes it the best Cloth helmet: Vit 12, Int 15, Spr 15, Agl 12.
+
+6. Most rare equipment is weak
+   The pieces no shop sells nearly all share one low set of numbers per
+   slot and class, so a drop at level 80 is often weaker than the best
+   shop piece. This could be deliberate filler, so the patch leaves it.
+
+7. Battery price
+   The seller says 100G for one, then the game takes 300 and Cloud says
+   "I'll take them". Only one is needed. The patch charges 100 and says
+   "it".
+
+8. Typo
+   Hero Drink's description says "Temporarilly". Fixed in the patch.
+
+9. Two helmets called Blaze, two accessories called Flame
+   The Mail helmets are different: the drop at level 50 adds 12/14/14/12,
+   the shop one 5/7/7/5. The patch renames the drop Ember. The two Flame
+   accessories have the same bonuses and differ only in sell price and
+   drop level, so they keep their names.
+
+10. X-Potion and X-Mega sell for less than the weaker Hi versions
+   20 and 50 gil, against 25 and 75. The patch makes them 50 and 100.

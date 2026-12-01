@@ -1,0 +1,313 @@
+FF7 DEMAKE V1.40 (NES) - BUGFIX PATCH
+=====================================
+
+Patch file : ff7_demake_fixes.ips (replaces ff7_demake_battle_fixes.ips)
+Apply to   : FF7 Demake V1.40.nes (unmodified)
+Changes    : 442 bytes of the game
+
+Entries 24 and 25 are new. Entries 1 to 23 are unchanged.
+
+
+BUGS FIXED
+----------
+
+1. High-level enemies hit too weakly
+   Bug: In the damage formula, the attacker's level wrapped around at 128.
+        A level 130 enemy did damage as if it were level 2.
+   Fix: The full level is now used.
+   You'll notice: Enemies at level 128 and above hit harder.
+
+2. Elements didn't line up
+   Bug: Party spells and enemy spells numbered the elements differently.
+        Your spells were one element off (Fire counted as a physical
+        attack), and enemy summons used the next element along.
+   Fix: Both sides now use the same numbering.
+   You'll notice: Weaknesses and immunities respond to different spells
+                  than before.
+
+3. Strong weapons became almost useless when leveled up
+   Bug: Weapon power wrapped back to 0 once it passed 255.
+   Fix: Power now stops at 255, in battle and in the menus.
+   Weapons affected, and the weapon level where they broke:
+        Level 15 : Ragnrok
+        Level 17 : Heaven, MaxRay, God's, Spirit
+        Level 19 : Apocaly, Pile, Master, SprnGun, Starlit, Flayer
+
+4. Phoenix restored the wrong amount of HP in battle
+   Bug: It used the max HP of whichever character matched the battle
+        position. Anyone second in line got a quarter of Barret's max HP.
+   Fix: It restores a quarter of the revived character's own max HP.
+
+5. Equipment drops used the wrong party level
+   Bug: The drop tier averaged levels over the number of ENEMIES, so it
+        skipped party members or counted ones who weren't fighting.
+   Fix: It averages the levels of your active party.
+
+6. Two spells could start with too much MP
+   Bug: Cure3 (Light materia) started with 10 uses when its maximum is 7.
+        Cure4 started with 7 when its maximum is 5.
+   Fix: They start at their maximum.
+
+7. Broken enemy levels in four world map areas
+   Bug: The lowest and highest enemy levels were in the wrong order, so
+        the game could roll almost any level, including level 0.
+   Fix: Areas 17, 27 and 37 (hex) : now levels 122 to 170
+        Area 67 (hex)             : now level 112
+
+8. Talking to Aeris's mother could crash the game
+   Bug: After the night at Aeris's house, and until the story moves on,
+        her line "Aeris is an unfortunate child." never ended properly.
+        The game took all your gil and then crashed.
+   Fix: The conversation ends after her line, and your gil is untouched.
+   You'll notice: You can talk to her safely.
+
+9. A Cosmo Canyon scene didn't end properly
+   Bug: The farewell scene with Red XIII had lost its end marker, so the
+        game kept going into data that isn't part of the scene. It ended
+        cleanly in testing, but only by luck.
+   Fix: The scene has its end marker back.
+   You'll notice: Probably nothing.
+
+10. Blank text boxes in the ending
+   Bug: The last scene asked for 12 messages, but only 9 exist. The other
+        three showed up as empty boxes in an emulator.
+   Fix: It shows the 9 messages that exist.
+   You'll notice: No empty boxes after "the world heals.."
+
+11. Battles damaged one of your save's three copies
+   Bug: The game keeps three copies of your save. Every battle used part of
+        the first copy as scratch space, so it was spoiled until the next
+        save. The game fell back on the second copy.
+   Fix: Battles use a spare bit of memory instead.
+   You'll notice: Nothing, but all three backups stay good.
+
+12. Moving water and other animations broke after Continue
+   Bug: On nine maps with animated scenery, loading a save made there put
+        garbage in the moving tiles. The sewer's green water turned black,
+        for example. Leaving and coming back through a door cleared it up.
+        The sewer, the cargo ship, the water below Junon and Costa del Sol
+        are among the nine.
+   Fix: Continue loads the right graphics, the same ones doors load.
+   You'll notice: Water looks right as soon as you continue.
+
+13. A chest in the Sector 5 slums named the wrong item
+   Bug: It said "Got HiPotion." but gave you a Low-Mega.
+   Fix: It says "Got Low-Mega." The item itself hasn't changed.
+
+14. Chests used old item names
+   Bug: Hi-Potion was called "MdPotion" and Hero Drink was called "HP+".
+   Fix: The messages use the names you see in the menu.
+   You'll notice: This affects a chest near the Sector 5 church, one in the
+                  sewer, one in Costa del Sol and one in Icicle Inn.
+
+15. Hairpin had the wrong icon
+   Bug: Red XIII's Hairpin showed a scrap of another symbol.
+   Fix: It shows the same icon as Red XIII's other weapons.
+
+16. Spelling mistake in Hero Drink's description
+   Bug: "Temporarilly".
+   Fix: "Temporarily".
+
+17. Cure3 meant two different spells
+   Bug: Water and Wind's Cure3 heals 1500 HP and can be cast 5 times, the
+        same as Light's Cure4. Light's Cure3 only heals 750.
+   Fix: Water and Wind's spell is now called Cure4. What the spells do
+        hasn't changed.
+
+18. The Arcane helmet did nothing
+   Bug: It added 0 to every stat, though it only drops once your party
+        averages level 80.
+   Fix: It adds 12 Vitality, 15 Intelligence, 15 Spirit and 12 Agility,
+        which makes it the best Cloth helmet, just above Spark. The other
+        three level 80 helmets are the best or second best of their kind.
+   You'll notice: It's still a very rare drop, about 1 in 7,300 wins.
+
+19. The Battery cost three times the asking price
+   Bug: The seller in Wall Market asks 100 gil for one Battery, but the game
+        took 300 and Cloud said "I'll take them". You only get one, and only
+        need one.
+   Fix: It costs 100 gil, and Cloud says "I'll take it."
+
+20. Two different helmets were both called Blaze
+   Bug: The Blaze sold in shops (1000 gil) and a much stronger Mail helmet
+        that only drops from enemies shared the name, so the two looked
+        alike in your list.
+   Fix: The stronger one is now called Ember. Its bonuses are unchanged:
+        12 Vitality, 14 Intelligence, 14 Spirit and 12 Agility.
+
+21. X-Potion and X-Mega sold for less than the weaker Hi versions
+   Bug: An X-Potion sold for 20 gil, less than a Hi-Potion (25), and an
+        X-Mega for 50, less than a Hi-Mega (75).
+   Fix: They sell for 50 and 100 gil. No shop sells either, so nothing
+        else about them changes.
+
+22. A high note kept cutting out in seven songs
+   Bug: When the music held its highest note with a wobble (vibrato), the
+        note went silent for a moment on every downward swing, so it
+        stuttered instead of ringing. It happens in seven of the game's
+        songs, adding up to about five seconds of broken note.
+   Fix: The wobble now dips into the note just below, as it does
+        everywhere else. Nothing else in the music or sound effects changes.
+   You'll notice: Those high notes ring out smoothly.
+
+23. A vehicle parked near the map's edge could strand you
+   Bug: The world map wraps around. Within 8 steps of its left or top
+        edge, the game worked out your own position one whole map-width
+        (or map-height) too far, while a parked vehicle kept its true
+        spot. So pressing A next to a vehicle parked there did nothing.
+        On a small island near the left edge, you could get off the
+        Tiny Bronco and never get back on.
+   Fix: Your position wraps around the map the same way the vehicles'
+        positions do.
+   You'll notice: You can always board a vehicle you parked, wherever
+                  it is.
+
+24. The drums' volume came from leftover numbers at the start of songs
+   Bug: When a song started, and each time it looped, the sound code
+        worked out the drum channel's volume before the song had given
+        it any settings. It used whatever numbers the rest of the game
+        had last left in a scratch area of memory. The title theme (also
+        heard on four maps) did the same with one melody channel for as
+        long as it played. Those channels are resting at that point, so
+        this nearly always came out silent, but it was down to luck: now
+        and then the drum volume came out above zero, and the extra
+        sound work could even make the game run a frame later.
+   Fix: A channel with no settings yet now counts as silent.
+   You'll notice: Nothing, almost always. The music no longer depends on
+                  what the rest of the game happens to be doing.
+
+25. A second answer in Bone Village lost the Lunar Harp for good
+   Bug: If the first dig missed the Lunar Harp, the foreman asked what
+        to dig for again. Answering "Lunar Harp" that second time left
+        the dig only half set up: the foreman would neither dig nor ask
+        again, so the harp, and the rest of the story, could never be
+        reached. Answering "Good treasure" worked, and the first time
+        round both answers did.
+   Fix: The second "Lunar Harp" answer now sets up the dig just as the
+        first one does.
+   You'll notice: After a missed dig you can answer either way and the
+                  foreman digs again.
+
+
+LEFT ALONE ON PURPOSE
+---------------------
+
+- Experience needed jumps from 1400 (level 7) to 2816 (level 8). The values
+  rise smoothly from there, so this looks deliberate.
+- One equipment drop roll is half as likely as the other drop rolls. This
+  is a quirk and does no harm.
+- Materia gives no stat bonuses on level up, and has no level requirement.
+  Both were switched off by the game's makers.
+- One scene ends with three unfinished steps. The game stops early instead.
+  No effect on the game has been found, and the intent is a guess.
+- Gil above 999,999 doesn't fit in the shop window, and above 9,999,999 in
+  the main menu: the last digits are cut off. Your gil itself is fine.
+- Most equipment that no shop sells shares one low set of bonuses per
+  slot and kind, so a rare drop is often weaker than the best piece you
+  can buy. Changing that would mean inventing a lot of new numbers.
+- The two Flame accessories share a name, but they're truly alike: the
+  same bonuses, only a different sell price. So they keep their name.
+- Selling or winning gil past 16,777,215 starts over from zero (read from
+  the code, not seen in play). You're very unlikely to get that far.
+
+- A vehicle parked on the very first column or row of the world map
+  still can't be boarded from across the seam (standing on the last
+  column or row). Coming at it from any other side works. (Read from the
+  code, not seen in play.)
+- Crossing the marsh on foot, instead of on a chocobo, can start a fight
+  you can't win: the monster there can't be hurt, and there's no running
+  from it. It's the only fight in the game set up that way, so it looks
+  meant to make you ride across. The same monster can be beaten in the
+  arena's prize fight.
+
+NOTES
+-----
+
+- Tested in two emulators: a homemade one (43 groups of checks, two full
+  battles) and Nestopia (every battle fix, each changed calculation 600
+  times, plus the first battle played to a win). Not tested on real
+  hardware.
+- Full playthrough: the patched game was played from power-on to the
+  ending in Nestopia by a bot (most of it with a boosted party and no
+  random battles, to cover the story quickly). Every story scene came in
+  order and nothing unexpected happened. Then, from that playthrough's
+  saves: every side area the original playthrough went to (37 shops,
+  inns and houses, all drawn right), the hacker's room (its battles and
+  the 20,000 gil), and random battles in 14 places, meeting all but
+  three of the kinds of enemy the original playthrough met. Nothing
+  went wrong.
+- Those last three were then fought on the patched game too, and beaten:
+  one in the ten-battle prize fight at the arena, the other two in
+  random battles on the world map where the original met them.
+  The first one's other fight, in the marsh, was played too and lost,
+  as it's built to be (see above).
+- Choices the playthrough had answered one way only were played the
+  other way: picking a different pair of party members, and paying
+  3000 gil at the Gold Saucer entrance instead of 300. Both carried on
+  as they should (after paying 3000 the party got back in free).
+- The full playthrough found fix 25. Fix 25 in Nestopia: a save from the
+  playthrough, set back to just after a missed dig, with the foreman's
+  question answered "Lunar Harp" the second time. On the patched game the
+  foreman dug, the harp turned up and the story carried on; the
+  playthrough on the same save got stuck there without the fix.
+- Late game, in Nestopia with edited saves: the three final battles and the
+  ending were played through; talking to Aeris's mother was done by walking
+  in through her door (the original crashed); the Cosmo Canyon farewell was
+  played; level 204 enemies were fought with level 20 weapons. Random
+  battles in all four broken areas gave levels in the new ranges. Area 17 is
+  open sea, so you need a boat to get battles there.
+- Fix 12: Continue was tested on all nine maps in the homemade emulator. In
+  Nestopia the finished patch was then tried on all ten maps with moving
+  tiles: Continue loaded the right ones on every map, where the original
+  got nine of them wrong.
+- The element numbering (2), the area levels (7) and the Cure4 name (17)
+  are best readings of the game's own data. Arcane's bonuses (18) are our
+  own numbers; the original only had zeros. The name Ember (20) and the
+  prices in 21 are ours too.
+- Fixes 13 to 21: in the homemade emulator, all 15 chests were opened on
+  the patched game, and the icon, the description, the spell names,
+  Arcane's bonuses and the name Ember were checked on screen. Eleven
+  pieces of text changed and no others. The Battery was bought from both
+  of the seller's offers, and an X-Potion and an X-Mega were sold in a
+  shop. All of this was done again in Nestopia, on the original and the
+  patched game side by side, with the same results: the chests give the
+  same items as before with the right messages, the Battery costs 100 gil
+  instead of 300, and the X-Potion and X-Mega sell for 50 and 100 instead
+  of 20 and 50.
+- The Battery can't leave you stuck: with less than 100 gil, the game takes
+  what you have and still hands it over. The original did the same.
+- Fix 22: checked by recording all 31 songs and 45 sound effects from the
+  original and the patched game. The only change is the stuttering high
+  notes, which now play; everything else sounds the same. The fixed sound
+  code is a tiny bit slower, so very rarely the game can run one frame
+  behind where the original would be, so a replay of the same button
+  presses can meet a random battle a moment later. You won't notice it, and
+  the original varies the same way whenever its music gets busier.
+- Fix 22 in Nestopia: all seven songs were played on their own maps on
+  both games, one sound channel at a time. On the original the high note
+  went silent in 197 places; on the patched game it never did. Everything
+  else matched: notes end at most a millisecond apart, and the bass
+  channel can rest at a different level between notes, which you can't
+  hear.
+- Saves: the save format is unchanged. A save made on the original game
+  loaded on the patched one in Nestopia (an early-game save, so keep a
+  backup of yours). Spells already above their maximum MP are not reduced
+  until that MP is used.
+- Fix 23: in Nestopia, a save made after the party got off the Tiny
+  Bronco on that small island: the same A press boards it on the patched
+  game and does nothing on the original. Then 77 saves from all over the
+  game were each run for 1500 frames of the same button presses with
+  and without this fix: memory matched frame for frame. No door or
+  scene on the world map sits near the edges, so only vehicles change.
+- Fix 24: checked by playing all 31 songs and 45 sound effects through the
+  game's own sound code, with and without this fix. With the scratch
+  memory cleared, every one plays exactly the same. With it filled with
+  random numbers (five tries), up to all 31 songs came out differently
+  without the fix and none did with it.
+- Fix 24 in Nestopia: 40 saves from all over the game, each run for 1500
+  frames of the same button presses with and without this fix. The
+  picture matched in 37. Memory differed only in the drum volume this fix
+  changes, except in three saves, where the game ended up one frame apart
+  (the fixed sound code is sometimes a hair faster, sometimes slower), so
+  a battle or a step came a moment earlier or later. As with fix 22, you
+  won't notice it.

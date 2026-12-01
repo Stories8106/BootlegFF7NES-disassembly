@@ -1,0 +1,112 @@
+FF7 DEMAKE V1.40 (NES) - MUSIC AND SOUND EFFECTS
+================================================
+
+The game has 31 song numbers and 45 sound effects. Songs 29 and 30 are the
+same music as 23 and 5. Every song plays from the top again when its first
+part ends. "Maps" are the game's map numbers (hex); the world map is 00.
+Recordings, made by running the game's own sound code (checked against
+the Nestopia emulator channel by channel: same notes, timing and volume):
+  python3 tools/sound.py all --wav out/music     one pass of each song
+  python3 tools/sound.py --sfx all --wav out/sfx  each effect, and all of
+                                                  them in all_effects.wav
+
+SONGS
+-----
+
+Song  Length  Plays in
+----  ------  ----------------------------------------------------------
+   0    0:31  maps 01-06, 0D-0E, 19-1A, 29
+   1    0:43  title screen; maps 4A-4B, 51, 57
+   2    0:33  maps 08-09, 10-11, 5B, 5D-5F, 62-65
+   3    1:21  world map; again when you get off a chocobo; maps 00, 55,
+              A5
+   4    0:33  maps 2A, 56, 6E-73
+   5    1:04  map 91
+   6    1:10  random battles
+   7    1:37  story battles
+   8    3:13  battle won
+   9    1:30  maps 3B, 8D-8E, 90
+  10    1:06  maps 35, 38-39, 53, 86-87
+  11    0:50  riding a chocobo (likely); maps 2B-2C, 74-75
+  12    2:22  maps 3E-3F, 85, 92-97
+  13    0:53  maps 07, 12-15, 4C, 50, 52, 67-6A
+  14    1:31  maps 0A, 5C, 60
+  15    0:46  maps 36-37, 54, 82-84
+  16    0:39  maps 16, 6B-6D
+  17    0:38  maps 1C-25
+  18    0:36  maps 0B-0C, 17-18, 2D, 3C
+  19    1:01  maps 2E-31, 40, 43, 58, 76-7D, 98-9D
+  20    1:42  also started by a story trigger; maps 0F, 46, 4E, 61, 66
+  21    0:39  maps 41-42, 44-45, 4D, 59
+  22    0:35  also started by a story trigger; maps 1B, 26-28, 4F
+  23    0:17  maps 34, 7E-81
+  24    0:42  maps 49, A4
+  25    0:39  maps 47-48, 5A, 9E-A3
+  26    0:58  also started by a story trigger; maps 3A, 88-8C
+  27    1:01  map 3D
+  28    1:02  maps 32-33, 8F
+  29    0:17  same music as song 23
+  30    1:04  same music as song 5; also started by a story trigger
+
+Lengths are one pass at the game's speed (60 frames a second).
+
+SOUND EFFECTS
+-------------
+
+An effect borrows one or more of the four sound channels from the music
+for a moment, then hands them back.
+
+Effect  Length  Played by
+------  ------  --------------------------------------------------------
+     0   0.15s  battle: an attack hits
+     1   0.32s  -
+     2   0.18s  -
+     3   0.17s  -
+     4   0.17s  -
+     5   0.25s  -
+     6   0.13s  Earth spells, yours and enemies'
+     7   0.18s  Ice spells, yours and enemies'
+     8   0.62s  -
+     9   0.68s  -
+    10   0.22s  -
+    11   0.47s  -
+    12   0.72s  -
+    13   0.32s  -
+    14   0.20s  Fire spells, yours and enemies'
+    15   0.23s  -
+    16   0.23s  Bolt spells, yours and enemies'
+    17   0.60s  battle: escaping, by Run or with a Smoke (read from the
+                code)
+    18   0.62s  Water spells, yours and enemies'
+    19   0.33s  Light spells, yours and enemies'
+    20   0.33s  -
+    21   0.33s  -
+    22   0.22s  -
+    23   0.20s  -
+    24   0.18s  shop: buying or selling
+    25   0.18s  -
+    26   0.37s  -
+    27   0.32s  -
+    28   0.28s  -
+    29   0.28s  entering a map that shows a location message
+    30   0.17s  -
+    31   0.13s  -
+    32   0.33s  level up, three times: after battle, on the weapon
+                level-up screen, and one other menu screen (not
+                identified)
+    33   0.82s  -
+    34   0.13s  -
+    35   0.40s  -
+    36   0.10s  -
+    37   0.30s  -
+    38   0.12s  -
+    39   0.13s  -
+    40   0.82s  -
+    41   0.82s  Wind spells, yours and enemies'
+    42   0.08s  -
+    43   0.77s  -
+    44   0.75s  -
+
+A dash: nothing in the game plays it (33 of the 45). Every spell uses the
+same animation, which asks for its element's sound, so spells only use
+the seven element effects. Using an item in battle makes no sound.
